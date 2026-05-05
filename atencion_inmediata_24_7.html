@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d8dadc;
+            border-radius: 10px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed": "#d5e6e0",
+                        "on-secondary-container": "#586863",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#a6e0a3",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#bed3f1",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d5e6e0",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#b3c8e6",
+                        "inverse-surface": "#2d3133",
+                        "secondary": "#52625d",
+                        "tertiary": "#174c1f",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed": "#051c33",
+                        "on-tertiary-fixed": "#002106",
+                        "tertiary-fixed": "#b6f1b3",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#101e1b",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#344861",
+                        "primary-fixed": "#d2e4ff",
+                        "outline-variant": "#c4c6ce",
+                        "on-tertiary-fixed-variant": "#1c5123",
+                        "surface-container-highest": "#e0e3e5",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#44474d",
+                        "primary-fixed-dim": "#b3c8e6",
+                        "primary-container": "#475b75",
+                        "primary": "#2f445c",
+                        "surface-tint": "#4c607a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#9bd599",
+                        "tertiary-container": "#316535",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed-dim": "#b9cac5",
+                        "outline": "#74777e",
+                        "on-secondary-fixed-variant": "#3b4a46"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "sidebar_width": "280px",
+                        "md": "24px",
+                        "max_content_width": "1200px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "button": ["Inter"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "h1": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+
+<!-- Sidebar: Patient Nav -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant shadow-sm flex-col p-md space-y-base z-40">
+  <div class="mb-md">
+    <a href="index.html" class="flex items-center gap-xs mb-sm text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Inicio</span>
+    </a>
+    <h2 class="font-h2 text-h2 font-bold text-primary leading-tight">MentalApp</h2>
+    <p class="text-label-sm text-on-surface-variant">Vista Paciente</p>
+  </div>
+  <nav class="flex flex-col gap-xs">
+    <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors" href="busqueda_psicologos.html">
+        <span class="material-symbols-outlined">search</span>
+        <span class="font-label-sm">Explorar Psicólogos</span>
+      </a>
+      <a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 font-bold transition-all" href="atencion_inmediata_24_7.html">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">emergency</span>
+        <span class="font-label-sm">Atención Inmediata</span>
+      </a>
+      <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors" href="calendario_agendamiento.html">
+        <span class="material-symbols-outlined">calendar_month</span>
+        <span class="font-label-sm">Mi Agenda</span>
+      </a>
+      <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors" href="confirmaci_n_de_pago_y_boleta.html">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-sm">Mis Pagos</span>
+      </a>
+  </nav>
+</aside>
+
+<!-- Mobile Header -->
+<header class="flex justify-between items-center w-full px-md py-sm sticky top-0 z-50 md:hidden bg-surface/90 backdrop-blur-md shadow-sm">
+  <div class="flex items-center gap-sm">
+    <a href="index.html" class="material-symbols-outlined text-primary">arrow_back</a>
+    <span class="font-h3 text-h3 font-bold text-primary">Atención Inmediata</span>
+  </div>
+  <div class="flex items-center gap-xs">
+    <button class="p-base hover:bg-surface-container-highest rounded-full transition-all">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+    <a href="atencion_inmediata_24_7.html" class="flex items-center gap-xs bg-primary text-white px-3 py-2 rounded-full text-xs font-bold">
+      <span class="material-symbols-outlined text-[16px]">emergency</span>SOS
+    </a>
+  </div>
+</header>
+
+<main class="md:ml-sidebar_width min-h-screen pb-xl md:pb-md">
+        <!-- Hero Section -->
+        <section
+            class="relative h-[280px] w-full flex items-center px-md md:px-lg overflow-hidden bg-primary-container">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-container to-transparent z-10"></div>
+                <img alt="Serenity Background" class="w-full h-full object-cover"
+                    data-alt="A serene landscape featuring calm, glass-like water reflecting a soft dawn sky filled with gentle pastel blues and hints of warm light. The image captures a profound sense of tranquility and silence, perfectly aligning with a mental wellness theme of peace and immediate support. The lighting is ethereal and diffused, creating a breathable and safe atmospheric mood."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiQJYw2jnlWAXJiYBwZTVcAwB_xl1kCAptlY3Ryb7S5BKYd_umodqQ_D3Y-PpU48XeurmqSOLkUYuxyrn4xm5veQJJskNtwnBAVMNZ4uhMoM8vPNsB1Vpi-Jtu9q_g3GUrQeRwbBkSwIZmyyqNmecnzTATxKMtrP0XIngWZpEnd2j0UPm0VheG1sf75j_QNBfMxZXmooQioCnvHk6eurNRYU1wGTVzJdOsZmPulZs_Bd-J6JcRLeY6Or3aNXNN24MMHise3ZS3AaU" />
+            </div>
+            <div class="relative z-20 max-w-[600px]">
+                <span
+                    class="inline-block px-3 py-1 mb-base rounded-full bg-secondary-container text-on-secondary-container font-label-sm font-bold">
+                    Soporte 24/7
+                </span>
+                <h2 class="font-h1 text-h1 text-white mb-base">Estamos contigo 24/7.</h2>
+                <p class="font-body-lg text-primary-fixed text-lg">Encuentra ayuda profesional en este momento. Tu
+                    bienestar no puede esperar.</p>
+            </div>
+        </section>
+        <!-- Psychologist Grid Content -->
+        <div class="max-w-max_content_width mx-auto p-md md:p-lg space-y-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-base">
+                <div>
+                    <h3 class="font-h2 text-h2 text-primary">Profesionales Disponibles</h3>
+                    <p class="font-body-md text-on-surface-variant">Expertos listos para iniciar una sesión de
+                        emergencia ahora mismo.</p>
+                </div>
+                <button
+                    class="flex items-center gap-xs font-button text-primary border border-primary px-4 py-2 rounded-lg hover:bg-surface-container-high transition-all">
+                    <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                    Filtrar por Especialidad
+                </button>
+            </div>
+            <!-- Bento-style Grid for Psychologist Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+                <!-- Card 1 -->
+                <article
+                    class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.08)] hover:shadow-md transition-all border border-transparent hover:border-secondary-fixed flex flex-col sm:flex-row gap-md relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4">
+                        <span
+                            class="flex items-center gap-xs bg-[#d5e6e0] text-[#101e1b] px-3 py-1 rounded-full font-label-sm font-bold animate-pulse">
+                            <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                            Disponible Ahora
+                        </span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <img alt="Ps. Roberto Díaz" class="w-32 h-32 md:w-40 md:h-40 rounded-xl object-cover shadow-sm"
+                            data-alt="A professional male psychologist in his 40s with a warm, empathetic smile, looking directly at the camera with confidence. He is dressed in a smart-casual blazer over a soft blue shirt. The background is a blurred, high-end office with bookshelves and warm ambient lighting, creating an atmosphere of safety, clinical expertise, and approachable care."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC73Iqm0mfJaq85u_CsIEDR6WhelA2os5ttjMjZOSnIGoIzoH77lR0kb-Xmg86cE5Z2PGtXVNAqiitI7Aqj2X-Du74gSAEhlqGLWXqaPX2-WFZkGVzQJbjfFc3VvKC6v3NGZ9sHFZIoq-7cJrqbT-caBM0CqYM06n6LjYU9PAkdAX0DyOrpOn6tPZxPeHwQPq5NpHxEfhLFusOouuoaS7Ajg2JDPyP0yOk9TzJmLIh6h1VQ6U2_ocVM76sZ2HsSkalA8TGdANwqjUQ" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div class="space-y-xs">
+                            <div class="flex items-center gap-xs text-secondary mb-xs">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-label-sm font-bold">4.9 (124 reseñas)</span>
+                            </div>
+                            <h4 class="font-h3 text-h3 text-primary">Ps. Roberto Díaz</h4>
+                            <div class="flex flex-wrap gap-xs py-base">
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Crisis
+                                    e Intervención</span>
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Ansiedad</span>
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Adultos</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-md border-t border-surface-container mt-md">
+                            <div>
+                                <p
+                                    class="text-[10px] uppercase tracking-wider text-on-surface-variant opacity-60 font-bold">
+                                    Sesión Inmediata</p>
+                                <p class="font-h3 text-primary">$45.000 <span class="text-xs font-normal">/ 50
+                                        min</span></p>
+                            </div>
+                            <button
+                                class="bg-primary text-white px-6 py-3 rounded-lg font-button hover:bg-primary-container active:scale-95 transition-all shadow-sm"
+                                onclick="iniciarSesionMeet(event)">
+                                Iniciar Ahora
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 2 -->
+                <article
+                    class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.08)] hover:shadow-md transition-all border border-transparent hover:border-secondary-fixed flex flex-col sm:flex-row gap-md relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4">
+                        <span
+                            class="flex items-center gap-xs bg-[#d5e6e0] text-[#101e1b] px-3 py-1 rounded-full font-label-sm font-bold">
+                            <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                            Disponible Ahora
+                        </span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <img alt="Ps. Elena Valenzuela"
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-xl object-cover shadow-sm"
+                            data-alt="A smiling female psychologist with a gentle and patient demeanor. She has short, styled hair and wears a clean, professional soft-grey cardigan. The background shows a portion of a calming therapy room with a potted plant and a soft-toned wall, conveying a peaceful and welcoming environment for immediate mental health consultation."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDloroUScGxcSL6UENXfVcZpw1tBhJXuSwToQrs9vNb2sv6UJ-tavT7ufvQ2fqkIF4T9FzVKbJ20r0t8NJEiohJDHljgk5lDQRc9ve71crw2FfLwNrK_3PNoETewE1oOum_92zKsV86K6Ck_QpsKQnQciqEWTd0yU_VOmKAr8HA8pDfV4hW8_7pqColDMYZY6TKGIpG9TJ0XlGiP3bIdlyO6v8kBlFQEMZALbJbMiGl3OvHwXSQMgbNnXYNqf9CdxqUXNSqhc4IHlM" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div class="space-y-xs">
+                            <div class="flex items-center gap-xs text-secondary mb-xs">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-label-sm font-bold">5.0 (89 reseñas)</span>
+                            </div>
+                            <h4 class="font-h3 text-h3 text-primary">Ps. Elena Valenzuela</h4>
+                            <div class="flex flex-wrap gap-xs py-base">
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Estrés
+                                    Postraumático</span>
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Depresión</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-md border-t border-surface-container mt-md">
+                            <div>
+                                <p
+                                    class="text-[10px] uppercase tracking-wider text-on-surface-variant opacity-60 font-bold">
+                                    Sesión Inmediata</p>
+                                <p class="font-h3 text-primary">$42.500 <span class="text-xs font-normal">/ 50
+                                        min</span></p>
+                            </div>
+                            <button
+                                class="bg-primary text-white px-6 py-3 rounded-lg font-button hover:bg-primary-container active:scale-95 transition-all shadow-sm">
+                                Iniciar Ahora
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 3 -->
+                <article
+                    class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.08)] hover:shadow-md transition-all border border-transparent hover:border-secondary-fixed flex flex-col sm:flex-row gap-md relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4">
+                        <span
+                            class="flex items-center gap-xs bg-[#d5e6e0] text-[#101e1b] px-3 py-1 rounded-full font-label-sm font-bold">
+                            <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                            Disponible Ahora
+                        </span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <img alt="Ps. Camila Soto" class="w-32 h-32 md:w-40 md:h-40 rounded-xl object-cover shadow-sm"
+                            data-alt="A portrait of a thoughtful female psychologist with glasses, radiating intelligence and warmth. She is set against a clean, minimalist white background with a single minimalist line-art drawing behind her. Her attire is a professional dark blue shirt. The image represents modern, sophisticated clinical care with a deep focus on empathetic listening."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6eLwXjay-_nen6jsCn2cvIxChUUOxEqbyzI_oCe6kjAicer3TpFY7GK6cWBlZzAVZpcnj9wk1csna0JwpobK3lpfDUGVcvYw23f4TLtF2rvugO0ECS1DU6AsfOMlDMQyYLn7P5JRbo_6DUE7L29mWCMyZ2zBSkH1z69cDweEBR6cNA_Y7HV7GkFN0OZNx4Mz60lpwORMuKSOrH8aMHzuLQIXIlETsYg5hX3DAKigz4kQEKJ-XUGcH1hscwDY-Y8sS2NKPKFJA_8E" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div class="space-y-xs">
+                            <div class="flex items-center gap-xs text-secondary mb-xs">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-label-sm font-bold">4.8 (210 reseñas)</span>
+                            </div>
+                            <h4 class="font-h3 text-h3 text-primary">Ps. Camila Soto</h4>
+                            <div class="flex flex-wrap gap-xs py-base">
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Autoestima</span>
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">Relaciones</span>
+                                <span
+                                    class="bg-surface-container text-on-surface-variant px-2 py-1 rounded-lg text-xs font-medium">LGBTIQ+</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-md border-t border-surface-container mt-md">
+                            <div>
+                                <p
+                                    class="text-[10px] uppercase tracking-wider text-on-surface-variant opacity-60 font-bold">
+                                    Sesión Inmediata</p>
+                                <p class="font-h3 text-primary">$40.000 <span class="text-xs font-normal">/ 50
+                                        min</span></p>
+                            </div>
+                            <button
+                                class="bg-primary text-white px-6 py-3 rounded-lg font-button hover:bg-primary-container active:scale-95 transition-all shadow-sm">
+                                Iniciar Ahora
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Information Bento Box -->
+                <div
+                    class="bg-secondary-container/30 border border-secondary-fixed rounded-xl p-md flex flex-col justify-center space-y-md">
+                    <div
+                        class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+                        <span class="material-symbols-outlined">verified_user</span>
+                    </div>
+                    <div>
+                        <h4 class="font-h3 text-primary mb-xs">Protocolo de Emergencia</h4>
+                        <p class="text-on-secondary-container">Nuestros especialistas están capacitados para brindar
+                            contención inmediata. Si te encuentras en una situación de riesgo vital, por favor contacta
+                            a los servicios locales de urgencia.</p>
+                    </div>
+                    <div class="flex gap-sm">
+                        <button class="text-primary font-bold text-sm underline underline-offset-4"
+                            onclick="alert('Guía de ayuda próximamente disponible')">Ver Guía de Ayuda</button>
+                        <button class="text-primary font-bold text-sm underline underline-offset-4"
+                            onclick="alert('Soporte: soporte@mentalappchile.cl')">Contactar Soporte</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<!-- Mobile Bottom Nav: Patient -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface-container-lowest/95 backdrop-blur-lg border-t border-outline-variant shadow-[0_-4px_12px_rgba(71,91,117,0.08)] rounded-t-xl">
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="busqueda_psicologos.html">
+    <span class="material-symbols-outlined">search</span>
+    <span class="font-label-sm text-[10px]">Explorar Psicólogos</span>
+  </a>
+  <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-transform" href="atencion_inmediata_24_7.html">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">emergency</span>
+    <span class="font-label-sm text-[10px]">Atención Inmediata</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="calendario_agendamiento.html">
+    <span class="material-symbols-outlined">calendar_month</span>
+    <span class="font-label-sm text-[10px]">Mi Agenda</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="confirmaci_n_de_pago_y_boleta.html">
+    <span class="material-symbols-outlined">payments</span>
+    <span class="font-label-sm text-[10px]">Mis Pagos</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="index.html">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-label-sm text-[10px]">Inicio</span>
+  </a>
+</nav>
+
+<script>
+function iniciarSesionMeet(e) {
+  if(e) e.stopPropagation();
+  const link = 'meet.google.com/' + Math.random().toString(36).substr(2,3) + '-' + Math.random().toString(36).substr(2,4) + '-' + Math.random().toString(36).substr(2,3);
+  alert('\u{1F4F9} Iniciando sesi\u00f3n de video por Google Meet\n\n\u{1F517} Enlace: ' + link + '\n\nAbriendo sala de video...');
+}
+</script>
+</body>
+</html>

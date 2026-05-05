@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Inter:wght@500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e0e3e5",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "on-tertiary-container": "#a6e0a3",
+            "on-error-container": "#93000a",
+            "inverse-surface": "#2d3133",
+            "inverse-on-surface": "#eff1f3",
+            "on-surface": "#191c1e",
+            "surface-container-low": "#f2f4f6",
+            "surface-tint": "#4c607a",
+            "surface": "#f7f9fb",
+            "tertiary-fixed-dim": "#9bd599",
+            "surface-dim": "#d8dadc",
+            "on-surface-variant": "#44474d",
+            "inverse-primary": "#b3c8e6",
+            "tertiary-fixed": "#b6f1b3",
+            "tertiary-container": "#316535",
+            "primary-fixed-dim": "#b3c8e6",
+            "on-tertiary-fixed-variant": "#1c5123",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#d2e4ff",
+            "tertiary": "#174c1f",
+            "on-secondary": "#ffffff",
+            "outline": "#74777e",
+            "error": "#ba1a1a",
+            "background": "#f7f9fb",
+            "secondary": "#52625d",
+            "on-secondary-fixed": "#101e1b",
+            "surface-variant": "#e0e3e5",
+            "on-background": "#191c1e",
+            "secondary-container": "#d5e6e0",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e6e8ea",
+            "secondary-fixed": "#d5e6e0",
+            "on-tertiary-fixed": "#002106",
+            "on-error": "#ffffff",
+            "outline-variant": "#c4c6ce",
+            "on-secondary-fixed-variant": "#3b4a46",
+            "surface-container": "#eceef0",
+            "primary-container": "#475b75",
+            "on-primary-container": "#bed3f1",
+            "secondary-fixed-dim": "#b9cac5",
+            "on-secondary-container": "#586863",
+            "on-primary-fixed-variant": "#344861",
+            "primary": "#2f445c",
+            "on-primary-fixed": "#051c33"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "lg": "48px",
+            "xl": "80px",
+            "sidebar_width": "280px",
+            "md": "24px",
+            "base": "8px",
+            "max_content_width": "1200px",
+            "xs": "4px"
+          },
+          "fontFamily": {
+            "body-md": ["Manrope"],
+            "label-sm": ["Inter"],
+            "h3": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "h1": ["Manrope"],
+            "h2": ["Manrope"],
+            "button": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "h3": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "h2": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      background-color: #f7f9fb;
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface">
+
+<!-- Sidebar: Patient Nav -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant shadow-sm flex-col p-md space-y-base z-40">
+  <div class="mb-md">
+    <a href="index.html" class="flex items-center gap-xs mb-sm text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Inicio</span>
+    </a>
+    <h2 class="font-h2 text-h2 font-bold text-primary leading-tight">MentalApp</h2>
+    <p class="text-label-sm text-on-surface-variant">Vista Paciente</p>
+  </div>
+  <nav class="flex flex-col gap-xs">
+    <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors" href="busqueda_psicologos.html">
+        <span class="material-symbols-outlined">search</span>
+        <span class="font-label-sm">Explorar Psicólogos</span>
+      </a>
+      <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors" href="atencion_inmediata_24_7.html">
+        <span class="material-symbols-outlined">emergency</span>
+        <span class="font-label-sm">Atención Inmediata</span>
+      </a>
+      <a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 font-bold transition-all" href="calendario_agendamiento.html">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">calendar_month</span>
+        <span class="font-label-sm">Mi Agenda</span>
+      </a>
+      <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors" href="confirmaci_n_de_pago_y_boleta.html">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-sm">Mis Pagos</span>
+      </a>
+  </nav>
+</aside>
+
+<!-- Mobile Header -->
+<header class="flex justify-between items-center w-full px-md py-sm sticky top-0 z-50 md:hidden bg-surface/90 backdrop-blur-md shadow-sm">
+  <div class="flex items-center gap-sm">
+    <a href="index.html" class="material-symbols-outlined text-primary">arrow_back</a>
+    <span class="font-h3 text-h3 font-bold text-primary">Mi Agenda</span>
+  </div>
+  <div class="flex items-center gap-xs">
+    <button class="p-base hover:bg-surface-container-highest rounded-full transition-all">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+    <a href="atencion_inmediata_24_7.html" class="flex items-center gap-xs bg-primary text-white px-3 py-2 rounded-full text-xs font-bold">
+      <span class="material-symbols-outlined text-[16px]">emergency</span>SOS
+    </a>
+  </div>
+</header>
+
+<main class="md:ml-[280px] min-h-screen pb-xl">
+    <div class="max-w-[1200px] mx-auto p-md md:p-lg">
+      <!-- Search & Filters Section -->
+      <section class="mb-lg">
+        <header class="mb-md">
+          <h1 class="font-h1 text-h2 md:text-h1 text-primary">Encuentra a tu especialista</h1>
+          <p class="font-body-md text-on-surface-variant mt-xs">Busca psicólogos por nombre o especialidad médica.</p>
+        </header>
+        <div class="relative w-full max-w-2xl mb-md">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline"
+            data-icon="search">search</span>
+          <input
+            class="w-full pl-12 pr-4 py-4 rounded-xl border-none bg-surface-container-lowest shadow-[0_4px_12px_rgba(71,91,117,0.06)] focus:ring-2 focus:ring-primary/20 font-body-md"
+            placeholder="Buscar por nombre del profesional..." type="text" />
+        </div>
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap gap-sm overflow-x-auto pb-2 scrollbar-hide">
+          <button
+            class="px-md py-2 rounded-full bg-primary text-on-primary font-label-sm whitespace-nowrap shadow-sm hover:shadow-md transition-shadow">Todos</button>
+          <button
+            class="px-md py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-sm whitespace-nowrap hover:bg-secondary-fixed-dim transition-colors">Cognitivo-Conductual</button>
+          <button
+            class="px-md py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-sm whitespace-nowrap hover:bg-secondary-fixed-dim transition-colors">Psicoanálisis</button>
+          <button
+            class="px-md py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-sm whitespace-nowrap hover:bg-secondary-fixed-dim transition-colors">Terapia
+            de Parejas</button>
+          <button
+            class="px-md py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+            Filtros
+          </button>
+        </div>
+      </section>
+      <!-- Psychologist Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+        <!-- Card 1 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_24px_rgba(71,91,117,0.06)] hover:shadow-[0_8px_32px_rgba(71,91,117,0.12)] transition-all duration-300 flex flex-col h-full border border-surface-container">
+          <div class="flex gap-md mb-md">
+            <div class="w-20 h-20 rounded-full overflow-hidden shrink-0">
+              <img alt="Psicóloga Profesional" class="w-full h-full object-cover"
+                data-alt="A portrait of a smiling female psychologist in a bright, modern office with soft daylight and green plants in the background. The aesthetic is clean, professional, and minimalist, utilizing a soft blue and white color palette to convey a sense of calm and clinical expertise."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgkffWwauqrsCT42WNbymv-BSito0uJbT5awjFF6BKKd7M7X5sJq8x5rFhChd-gcOF3lOcycr_7vHOmISrJE9rkHma3mM0s5bmyrEKa30ffPKiHs7vDyb4_lRlXZa-cOPuQIi47rzUl38sd6PHgMSeMlAbMnY5DsawPsXClsPSgWVQi5s8Cpyk44MK3H37p-zuzIyl3XwRMnHGstKuR6c2FopJ51Z1L_smYUzUoUEFVIykA5oeuEGjxsLs0MW_QPkxexcedkgInzY" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <h3 class="font-h3 text-body-lg font-bold text-on-surface">Dra. Marcela Lagos</h3>
+              <div class="flex items-center gap-1 text-tertiary font-bold mt-1">
+                <span class="material-symbols-outlined text-[18px]" data-icon="star"
+                  style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="text-label-sm">4.9 (124 reseñas)</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-xs mb-md">
+            <span
+              class="px-2 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[12px]">Disponible
+              hoy</span>
+            <span
+              class="px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[12px]">Cognitivo-Conductual</span>
+          </div>
+          <div class="space-y-2 mb-lg flex-grow">
+            <div class="flex justify-between items-center text-on-surface-variant">
+              <span class="font-body-md">Sesión Individual</span>
+              <span class="font-bold text-primary text-body-lg">$45.000</span>
+            </div>
+            <div class="flex items-center gap-sm text-on-surface-variant font-label-sm">
+              <span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+              <span>Acepta Fonasa / Isapre</span>
+            </div>
+          </div>
+          <button
+            class="w-full py-3 bg-primary text-on-primary rounded-lg font-button hover:bg-primary-container transition-all active:scale-[0.98]" onclick="window.location.href='confirmaci_n_de_pago_y_boleta.html'">
+                        Agendar y Pagar
+                    </button>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_24px_rgba(71,91,117,0.06)] hover:shadow-[0_8px_32px_rgba(71,91,117,0.12)] transition-all duration-300 flex flex-col h-full border border-surface-container">
+          <div class="flex gap-md mb-md">
+            <div class="w-20 h-20 rounded-full overflow-hidden shrink-0">
+              <img alt="Psicólogo Profesional" class="w-full h-full object-cover"
+                data-alt="A portrait of a male psychologist in a high-end, contemporary clinical office. The room features soft ambient lighting and clean lines. The overall visual style is minimalist and professional, with a refined color palette of slate blue and neutral greys that promotes a relaxing and secure patient experience."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB54QXM3WDbmDgvv3QPoBlfUWnsZDc0O8jDAmL1pUB_Qlmb0fO2ZTadYSk9ZXc7sWAutCHSTjoUSbNYI626rFt0Eok3rEGchvu5QSYRiOjrbnFxtUM7hRXGVlkMqOvpoEQg8TVQUJtjJtdU_mA2ZmKvot2j7AVuc67yqPlHONqKPgpYobE4Xb8WG-BKp8Zph-a4EFvZ1Ykz7CLoT8A1_3B_3P9o3kK6DrFvnhUSwh3yV45vx5wHCb6mPnnxQy20Lzif5rbVlxi_K8I" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <h3 class="font-h3 text-body-lg font-bold text-on-surface">Dr. Ricardo Fuenzalida</h3>
+              <div class="flex items-center gap-1 text-tertiary font-bold mt-1">
+                <span class="material-symbols-outlined text-[18px]" data-icon="star"
+                  style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="text-label-sm">4.8 (89 reseñas)</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-xs mb-md">
+            <span
+              class="px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[12px]">Terapia
+              de Parejas</span>
+            <span
+              class="px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[12px]">Psicoanálisis</span>
+          </div>
+          <div class="space-y-2 mb-lg flex-grow">
+            <div class="flex justify-between items-center text-on-surface-variant">
+              <span class="font-body-md">Sesión Pareja</span>
+              <span class="font-bold text-primary text-body-lg">$55.000</span>
+            </div>
+            <div class="flex items-center gap-sm text-on-surface-variant font-label-sm">
+              <span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+              <span>Acepta Isapre</span>
+            </div>
+          </div>
+          <button
+            class="w-full py-3 bg-primary text-on-primary rounded-lg font-button hover:bg-primary-container transition-all active:scale-[0.98]" onclick="window.location.href='confirmaci_n_de_pago_y_boleta.html'">
+                        Agendar y Pagar
+                    </button>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_24px_rgba(71,91,117,0.06)] hover:shadow-[0_8px_32px_rgba(71,91,117,0.12)] transition-all duration-300 flex flex-col h-full border border-surface-container">
+          <div class="flex gap-md mb-md">
+            <div class="w-20 h-20 rounded-full overflow-hidden shrink-0">
+              <img alt="Psicóloga Profesional" class="w-full h-full object-cover"
+                data-alt="A portrait of a middle-aged female therapist sitting in a minimalist workspace with soft, diffused lighting. The image emphasizes a warm and trustworthy atmosphere, using a professional color scheme of white, muted greens, and slate blues to align with a modern clinical wellness brand."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpFtHkrHts-2gfua1_3FT6NY_TMqIMbIHTIZmqMpFxGpTFTWc3dSQ6s_EUAEttqKVwy26BbhRKpC7RHVYAgpehevPJz-mQ_lOPQm6X6aq9WPdbM3Rgn1t7Muz-JM8-YOSwii2Ms2v8v_bSuhcfggbHKQJsU0FNJnixYddD-9L8qEhREPolnKedBIs_1za5BNNYtMPJM9wVKIeGArhLTHFEU7SmCKy0Truh3syaha1Z0GuagN37b5qjMPmzvJHo1qmaP731Gca5qDo" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <h3 class="font-h3 text-body-lg font-bold text-on-surface">Dra. Sofía Mendez</h3>
+              <div class="flex items-center gap-1 text-tertiary font-bold mt-1">
+                <span class="material-symbols-outlined text-[18px]" data-icon="star"
+                  style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="text-label-sm">5.0 (42 reseñas)</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-xs mb-md">
+            <span
+              class="px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[12px]">Infanto-Juvenil</span>
+            <span
+              class="px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[12px]">Ansiedad</span>
+          </div>
+          <div class="space-y-2 mb-lg flex-grow">
+            <div class="flex justify-between items-center text-on-surface-variant">
+              <span class="font-body-md">Sesión Individual</span>
+              <span class="font-bold text-primary text-body-lg">$48.000</span>
+            </div>
+            <div class="flex items-center gap-sm text-on-surface-variant font-label-sm">
+              <span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+              <span>Particular / Isapre</span>
+            </div>
+          </div>
+          <button
+            class="w-full py-3 bg-primary text-on-primary rounded-lg font-button hover:bg-primary-container transition-all active:scale-[0.98]" onclick="window.location.href='confirmaci_n_de_pago_y_boleta.html'">
+                        Agendar y Pagar
+                    </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<!-- Mobile Bottom Nav: Patient -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface-container-lowest/95 backdrop-blur-lg border-t border-outline-variant shadow-[0_-4px_12px_rgba(71,91,117,0.08)] rounded-t-xl">
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="busqueda_psicologos.html">
+    <span class="material-symbols-outlined">search</span>
+    <span class="font-label-sm text-[10px]">Explorar Psicólogos</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="atencion_inmediata_24_7.html">
+    <span class="material-symbols-outlined">emergency</span>
+    <span class="font-label-sm text-[10px]">Atención Inmediata</span>
+  </a>
+  <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-transform" href="calendario_agendamiento.html">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">calendar_month</span>
+    <span class="font-label-sm text-[10px]">Mi Agenda</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="confirmaci_n_de_pago_y_boleta.html">
+    <span class="material-symbols-outlined">payments</span>
+    <span class="font-label-sm text-[10px]">Mis Pagos</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="index.html">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-label-sm text-[10px]">Inicio</span>
+  </a>
+</nav>
+
+<script>
+var MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+var calYear = 2024, calMonth = 9; // Oct 2024
+function updateCalHeader() {
+  var h = document.getElementById('cal-header');
+  if(h) h.textContent = MONTHS[calMonth] + ' ' + calYear;
+}
+function calPrev() { calMonth--; if(calMonth<0){calMonth=11;calYear--;} updateCalHeader(); }
+function calNext() { calMonth++; if(calMonth>11){calMonth=0;calYear++;} updateCalHeader(); }
+// Edit/Cancel appointment
+function editarCita(nombre) { alert('Reprogramar cita con ' + nombre + '\n\nSelecciona una nueva fecha en el panel de abajo.'); }
+function cancelarCita(nombre) { if(confirm('¿Cancelar cita con ' + nombre + '?')) alert('Cita cancelada. Se enviará confirmación a tu correo.'); }
+
+function iniciarSesionMeet(e) {
+  if(e) e.stopPropagation();
+  const link = 'meet.google.com/' + Math.random().toString(36).substr(2,3) + '-' + Math.random().toString(36).substr(2,4) + '-' + Math.random().toString(36).substr(2,3);
+  alert('\u{1F4F9} Iniciando sesi\u00f3n de video por Google Meet\n\n\u{1F517} Enlace: ' + link + '\n\nAbriendo sala de video...');
+}
+</script>
+</body>
+</html>

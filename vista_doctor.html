@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dashboard Psicólogo — MentalApp Chile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f445c", "primary-container": "#475b75", "on-primary": "#ffffff", "primary-fixed": "#d2e4ff", "inverse-primary": "#b3c8e6",
+                        "secondary": "#52625d", "secondary-container": "#d5e6e0", "on-secondary-container": "#586863", "secondary-fixed": "#d5e6e0", "secondary-fixed-dim": "#b9cac5",
+                        "tertiary": "#174c1f", "tertiary-container": "#316535", "tertiary-fixed": "#b6f1b3", "tertiary-fixed-dim": "#9bd599",
+                        "surface": "#f7f9fb", "surface-dim": "#d8dadc", "surface-bright": "#f7f9fb", "surface-variant": "#e0e3e5", "surface-tint": "#4c607a",
+                        "surface-container-lowest": "#ffffff", "surface-container-low": "#f2f4f6", "surface-container": "#eceef0", "surface-container-high": "#e6e8ea", "surface-container-highest": "#e0e3e5",
+                        "on-surface": "#191c1e", "on-surface-variant": "#44474d", "background": "#f7f9fb", "on-background": "#191c1e",
+                        "outline": "#74777e", "outline-variant": "#c4c6ce",
+                        "error": "#ba1a1a", "error-container": "#ffdad6", "on-error": "#ffffff", "on-error-container": "#93000a",
+                        "inverse-surface": "#2d3133", "inverse-on-surface": "#eff1f3",
+                        "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "on-tertiary-container": "#a6e0a3",
+                        "on-primary-fixed": "#051c33", "on-primary-fixed-variant": "#344861", "on-secondary-fixed": "#101e1b", "on-secondary-fixed-variant": "#3b4a46", "on-tertiary-fixed": "#002106", "on-tertiary-fixed-variant": "#1c5123",
+                        "on-primary-container": "#bed3f1", "primary-fixed-dim": "#b3c8e6"
+                    },
+                    spacing: { "xs": "4px", "sm": "12px", "md": "24px", "lg": "48px", "xl": "80px", "base": "8px", "sidebar_width": "280px", "max_content_width": "1200px" },
+                    borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+                    fontFamily: { h1: ["Manrope"], h2: ["Manrope"], h3: ["Manrope"], "body-md": ["Manrope"], "body-lg": ["Manrope"], "label-sm": ["Inter"], "button": ["Inter"] },
+                    fontSize: {
+                        h1: ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        h2: ["32px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        h3: ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-sm": ["14px", { lineHeight: "1.2", letterSpacing: "0.01em", fontWeight: "500" }],
+                        "button": ["16px", { lineHeight: "1", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d8dadc;
+            border-radius: 10px;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+            font-family: 'Manrope', sans-serif;
+        }
+
+        /* stat card gradient */
+        .stat-gradient-1 {
+            background: linear-gradient(135deg, #2f445c 0%, #475b75 100%);
+        }
+
+        .stat-gradient-2 {
+            background: linear-gradient(135deg, #316535 0%, #4a8a52 100%);
+        }
+
+        .stat-gradient-3 {
+            background: linear-gradient(135deg, #52625d 0%, #6d8078 100%);
+        }
+
+        /* session card hover */
+        .session-card:hover {
+            border-color: #d5e6e0;
+            box-shadow: 0 4px 20px rgba(47, 68, 92, 0.10);
+        }
+
+        /* nav active state */
+        .nav-active {
+            background-color: #d5e6e0;
+            color: #2f445c;
+            font-weight: 700;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface">
+
+    <!-- Mobile TopAppBar -->
+    <header
+        class="flex justify-between items-center w-full px-md py-sm sticky top-0 z-50 md:hidden bg-surface/90 backdrop-blur-md shadow-sm">
+        <div class="flex items-center gap-base">
+            <a href="index.html" class="material-symbols-outlined text-primary cursor-pointer">arrow_back</a>
+            <h1 class="font-h3 text-h3 font-bold text-primary">Mi Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-base">
+            <span class="material-symbols-outlined text-primary">notifications</span>
+            <div
+                class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-[10px] font-bold">
+                MR</div>
+        </div>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside
+        class="hidden md:flex fixed left-0 top-0 h-full w-sidebar_width bg-surface-container-lowest border-r border-outline-variant shadow-sm z-50 flex-col p-md space-y-base">
+        <div class="mb-lg">
+            <a href="index.html"
+                class="flex items-center gap-sm mb-base text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Inicio</span>
+            </a>
+            <h2 class="font-h2 text-h2 font-bold text-primary leading-tight">MentalApp</h2>
+            <p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Panel del Psicólogo</p>
+        </div>
+
+        <!-- Profile mini -->
+        <div class="flex items-center gap-sm p-sm bg-surface-container rounded-xl mb-base">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRs5JKs0654eqdHNHLKuto5q77LrCuRVFkNWtouVG4gaP77VX-pEkYf53RRBiV_9O5Pf5y9qHjunWhuOV9WfxUp9Uawgt0AkA0e9kAfVokctiPyrRCEULyhlNBlBWx_RFwwTuF6YqVaoK9J_mv0RXJui5-VMkg7zhlOSW4FnGhDMw6BTuIOp4F2EiPxvrR351ro1Pl4AfxfHHEgACUx8USQaOq18i1u29ER92RcgXTpJrMYP_d0iM5J6j-RqcwUhDwJxaRShbHtnQ"
+                alt="Dra. Marcela" class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+            <div class="min-w-0">
+                <p class="font-label-sm font-bold text-on-surface truncate">Dra. Marcela Lagos</p>
+                <p class="text-[10px] text-tertiary font-bold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary inline-block animate-pulse"></span>Disponible
+                </p>
+            </div>
+        </div>
+
+        <nav class="space-y-xs flex-grow">
+            <a class="flex items-center gap-sm px-4 py-3 nav-active transition-all" href="vista_doctor.html">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">dashboard</span>
+                <span class="font-label-sm">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors"
+                href="#agenda" onclick="scrollToSection('agenda')">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <span class="font-label-sm">Mi Agenda</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors"
+                href="#pacientes" onclick="scrollToSection('pacientes')">
+                <span class="material-symbols-outlined">group</span>
+                <span class="font-label-sm">Mis Pacientes</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors"
+                href="#ingresos" onclick="scrollToSection('ingresos')">
+                <span class="material-symbols-outlined">payments</span>
+                <span class="font-label-sm">Ingresos</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-lg transition-colors"
+                href="#" onclick="alert('Configuración próximamente')">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-label-sm">Configuración</span>
+            </a>
+        </nav>
+
+        <!-- Status toggle -->
+        <div class="pt-base border-t border-outline-variant">
+            <p class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-xs">Mi estado</p>
+            <div class="flex gap-xs">
+                <button id="btn-available" onclick="setStatus('available')"
+                    class="flex items-center gap-xs px-3 py-2 rounded-lg text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed transition-all">
+                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>Disponible
+                </button>
+                <button id="btn-busy" onclick="setStatus('busy')"
+                    class="flex items-center gap-xs px-3 py-2 rounded-lg text-xs font-bold bg-surface-container text-on-surface-variant transition-all">
+                    <span class="w-2 h-2 rounded-full bg-outline"></span>Ocupado
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="md:ml-sidebar_width min-h-screen pb-xl md:pb-md">
+
+        <!-- Greeting -->
+        <div class="px-md md:px-lg pt-md md:pt-lg pb-md">
+            <p class="text-on-surface-variant font-label-sm">Martes, 26 de Octubre 2024</p>
+            <h2 class="font-h2 text-h2 text-primary font-bold">Buenos días, Dra. Lagos 👋</h2>
+            <p class="text-on-surface-variant font-body-md">Tienes <span class="font-bold text-primary">4 citas</span>
+                programadas para hoy.</p>
+        </div>
+
+        <div class="px-md md:px-lg space-y-lg">
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-sm md:gap-md">
+                <!-- Stat 1 -->
+                <div class="stat-gradient-1 rounded-xl p-md text-white relative overflow-hidden">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-white/10"></div>
+                    <span class="material-symbols-outlined text-white/70 mb-xs block"
+                        style="font-variation-settings:'FILL' 1">calendar_today</span>
+                    <p class="text-3xl font-bold">4</p>
+                    <p class="text-sm text-white/75">Citas hoy</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="stat-gradient-2 rounded-xl p-md text-white relative overflow-hidden">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-white/10"></div>
+                    <span class="material-symbols-outlined text-white/70 mb-xs block"
+                        style="font-variation-settings:'FILL' 1">group</span>
+                    <p class="text-3xl font-bold">28</p>
+                    <p class="text-sm text-white/75">Pacientes activos</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="stat-gradient-3 rounded-xl p-md text-white relative overflow-hidden">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-white/10"></div>
+                    <span class="material-symbols-outlined text-white/70 mb-xs block"
+                        style="font-variation-settings:'FILL' 1">star</span>
+                    <p class="text-3xl font-bold">4.9</p>
+                    <p class="text-sm text-white/75">Calificación</p>
+                </div>
+                <!-- Stat 4 -->
+                <div
+                    class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant relative overflow-hidden">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-primary/5"></div>
+                    <span class="material-symbols-outlined text-primary mb-xs block"
+                        style="font-variation-settings:'FILL' 1">payments</span>
+                    <p class="text-3xl font-bold text-primary">$360k</p>
+                    <p class="text-sm text-on-surface-variant">Ingresos este mes</p>
+                </div>
+            </div>
+
+            <!-- Agenda + Side Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-md" id="agenda">
+
+                <!-- Today's Appointments -->
+                <div
+                    class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(71,91,117,0.08)] border border-transparent">
+                    <div class="flex items-center justify-between p-md border-b border-outline-variant">
+                        <h3 class="font-h3 text-h3 text-primary">Agenda de Hoy</h3>
+                        <span
+                            class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold">4
+                            sesiones</span>
+                    </div>
+                    <div class="divide-y divide-outline-variant">
+
+                        <!-- Appt 1 — Completada -->
+                        <div
+                            class="session-card p-md flex items-center gap-md border border-transparent transition-all cursor-default">
+                            <div class="text-center w-14 flex-shrink-0">
+                                <p class="text-xs text-on-surface-variant font-bold">09:00</p>
+                                <p class="text-xs text-on-surface-variant opacity-60">50 min</p>
+                            </div>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgkffWwauqrsCT42WNbymv-BSito0uJbT5awjFF6BKKd7M7X5sJq8x5rFhChd-gcOF3lOcycr_7vHOmISrJE9rkHma3mM0s5bmyrEKa30ffPKiHs7vDyb4_lRlXZa-cOPuQIi47rzUl38sd6PHgMSeMlAbMnY5DsawPsXClsPSgWVQi5s8Cpyk44MK3H37p-zuzIyl3XwRMnHGstKuR6c2FopJ51Z1L_smYUzUoUEFVIykA5oeuEGjxsLs0MW_QPkxexcedkgInzY"
+                                class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+                            <div class="flex-grow min-w-0">
+                                <p class="font-bold text-on-surface truncate">Andrea Martínez</p>
+                                <p class="text-xs text-on-surface-variant truncate">Ansiedad · Sesión #8</p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-bold bg-surface-container text-on-surface-variant flex-shrink-0">Completada</span>
+                        </div>
+
+                        <!-- Appt 2 — En curso -->
+                        <div
+                            class="session-card p-md flex items-center gap-md border border-transparent transition-all cursor-default">
+                            <div class="text-center w-14 flex-shrink-0">
+                                <p class="text-xs text-primary font-bold">10:00</p>
+                                <p class="text-xs text-on-surface-variant opacity-60">50 min</p>
+                            </div>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB54QXM3WDbmDgvv3QPoBlfUWnsZDc0O8jDAmL1pUB_Qlmb0fO2ZTadYSk9ZXc7sWAutCHSTjoUSbNYI626rFt0Eok3rEGchvu5QSYRiOjrbnFxtUM7hRXGVlkMqOvpoEQg8TVQUJtjJtdU_mA2ZmKvot2j7AVuc67yqPlHONqKPgpYobE4Xb8WG-BKp8Zph-a4EFvZ1Ykz7CLoT8A1_3B_3P9o3kK6DrFvnhUSwh3yV45vx5wHCb6mPnnxQy20Lzif5rbVlxi_K8I"
+                                class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+                            <div class="flex-grow min-w-0">
+                                <p class="font-bold text-on-surface truncate">Carlos Sánchez</p>
+                                <p class="text-xs text-on-surface-variant truncate">Depresión · Sesión #3</p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed flex-shrink-0 animate-pulse">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>En curso
+                            </span>
+                        </div>
+
+                        <!-- Appt 3 -->
+                        <div
+                            class="session-card p-md flex items-center gap-md border border-transparent transition-all">
+                            <div class="text-center w-14 flex-shrink-0">
+                                <p class="text-xs text-on-surface-variant font-bold">14:00</p>
+                                <p class="text-xs text-on-surface-variant opacity-60">50 min</p>
+                            </div>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDloroUScGxcSL6UENXfVcZpw1tBhJXuSwToQrs9vNb2sv6UJ-tavT7ufvQ2fqkIF4T9FzVKbJ20r0t8NJEiohJDHljgk5lDQRc9ve71crw2FfLwNrK_3PNoETewE1oOum_92zKsV86K6Ck_QpsKQnQciqEWTd0yU_VOmKAr8HA8pDfV4hW8_7pqColDMYZY6TKGIpG9TJ0XlGiP3bIdlyO6v8kBlFQEMZALbJbMiGl3OvHwXSQMgbNnXYNqf9CdxqUXNSqhc4IHlM"
+                                class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+                            <div class="flex-grow min-w-0">
+                                <p class="font-bold text-on-surface truncate">Valentina Torres</p>
+                                <p class="text-xs text-on-surface-variant truncate">Estrés laboral · Sesión #5</p>
+                            </div>
+                            <button onclick="iniciarSesionMeet(event)"
+                                class="px-4 py-2 bg-primary text-white rounded-lg text-xs font-bold font-button hover:bg-primary-container transition-all flex-shrink-0 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">video_call</span>Iniciar
+                            </button>
+                        </div>
+
+                        <!-- Appt 4 -->
+                        <div
+                            class="session-card p-md flex items-center gap-md border border-transparent transition-all">
+                            <div class="text-center w-14 flex-shrink-0">
+                                <p class="text-xs text-on-surface-variant font-bold">16:00</p>
+                                <p class="text-xs text-on-surface-variant opacity-60">50 min</p>
+                            </div>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6eLwXjay-_nen6jsCn2cvIxChUUOxEqbyzI_oCe6kjAicer3TpFY7GK6cWBlZzAVZpcnj9wk1csna0JwpobK3lpfDUGVcvYw23f4TLtF2rvugO0ECS1DU6AsfOMlDMQyYLn7P5JRbo_6DUE7L29mWCMyZ2zBSkH1z69cDweEBR6cNA_Y7HV7GkFN0OZNx4Mz60lpwORMuKSOrH8aMHzuLQIXIlETsYg5hX3DAKigz4kQEKJ-XUGcH1hscwDY-Y8sS2NKPKFJA_8E"
+                                class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+                            <div class="flex-grow min-w-0">
+                                <p class="font-bold text-on-surface truncate">Rodrigo Muñoz</p>
+                                <p class="text-xs text-on-surface-variant truncate">Autoestima · Sesión #1 (nuevo)</p>
+                            </div>
+                            <button onclick="iniciarSesionMeet(event)"
+                                class="px-4 py-2 bg-primary text-white rounded-lg text-xs font-bold font-button hover:bg-primary-container transition-all flex-shrink-0 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">video_call</span>Iniciar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Side: Quick Actions + Earnings -->
+                <div class="space-y-md">
+                    <!-- Quick Actions -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.08)] border border-transparent">
+                        <h3 class="font-h3 text-h3 text-primary mb-md">Acciones Rápidas</h3>
+                        <div class="space-y-xs">
+                            <button onclick="alert('Ver disponibilidad configurada')"
+                                class="w-full flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-low transition-colors text-left">
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center flex-shrink-0">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[20px]">event_available</span>
+                                </div>
+                                <span class="font-label-sm font-bold text-on-surface">Configurar Disponibilidad</span>
+                            </button>
+                            <button onclick="alert('Historial de sesiones')"
+                                class="w-full flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-low transition-colors text-left">
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">history</span>
+                                </div>
+                                <span class="font-label-sm font-bold text-on-surface">Historial de Sesiones</span>
+                            </button>
+                            <button onclick="alert('Generando reporte de ingresos...')"
+                                class="w-full flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-low transition-colors text-left">
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">bar_chart</span>
+                                </div>
+                                <span class="font-label-sm font-bold text-on-surface">Reporte de Ingresos</span>
+                            </button>
+                            <button onclick="alert('Módulo de mensajes próximamente')"
+                                class="w-full flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-low transition-colors text-left">
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">chat</span>
+                                </div>
+                                <span class="font-label-sm font-bold text-on-surface">Mensajes</span>
+                                <span
+                                    class="ml-auto bg-error text-white text-[10px] font-bold px-2 py-0.5 rounded-full">3</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Earnings mini -->
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.08)] border border-transparent"
+                        id="ingresos">
+                        <div class="flex items-center justify-between mb-md">
+                            <h3 class="font-h3 text-h3 text-primary">Ingresos</h3>
+                            <span class="text-xs text-on-surface-variant">Octubre 2024</span>
+                        </div>
+                        <div class="space-y-sm">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-xs text-on-surface-variant">Sesiones completadas</span>
+                                    <span class="text-xs font-bold text-primary">$315.000</span>
+                                </div>
+                                <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width:87%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-xs text-on-surface-variant">Atención Inmediata</span>
+                                    <span class="text-xs font-bold text-tertiary">$45.000</span>
+                                </div>
+                                <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+                                    <div class="h-full bg-tertiary rounded-full" style="width:13%"></div>
+                                </div>
+                            </div>
+                            <div class="pt-sm border-t border-outline-variant flex justify-between items-center">
+                                <span class="text-sm font-bold text-on-surface">Total</span>
+                                <span class="text-lg font-bold text-primary">$360.000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients section -->
+            <div id="pacientes">
+                <div class="flex items-center justify-between mb-md">
+                    <h3 class="font-h3 text-h3 text-primary">Mis Pacientes</h3>
+                    <button onclick="alert('Lista completa de pacientes')"
+                        class="font-button text-primary underline underline-offset-4 text-sm">Ver todos</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.06)] border border-outline-variant hover:border-secondary-fixed transition-all cursor-pointer"
+                        onclick="alert('Ver ficha de Andrea Martínez')">
+                        <div class="flex items-center gap-sm mb-sm">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgkffWwauqrsCT42WNbymv-BSito0uJbT5awjFF6BKKd7M7X5sJq8x5rFhChd-gcOF3lOcycr_7vHOmISrJE9rkHma3mM0s5bmyrEKa30ffPKiHs7vDyb4_lRlXZa-cOPuQIi47rzUl38sd6PHgMSeMlAbMnY5DsawPsXClsPSgWVQi5s8Cpyk44MK3H37p-zuzIyl3XwRMnHGstKuR6c2FopJ51Z1L_smYUzUoUEFVIykA5oeuEGjxsLs0MW_QPkxexcedkgInzY"
+                                class="w-12 h-12 rounded-full object-cover" />
+                            <div>
+                                <p class="font-bold text-on-surface text-sm">Andrea Martínez</p>
+                                <p class="text-[11px] text-on-surface-variant">8 sesiones</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-[11px] font-bold">Ansiedad</span>
+                    </div>
+
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.06)] border border-outline-variant hover:border-secondary-fixed transition-all cursor-pointer"
+                        onclick="alert('Ver ficha de Carlos Sánchez')">
+                        <div class="flex items-center gap-sm mb-sm">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB54QXM3WDbmDgvv3QPoBlfUWnsZDc0O8jDAmL1pUB_Qlmb0fO2ZTadYSk9ZXc7sWAutCHSTjoUSbNYI626rFt0Eok3rEGchvu5QSYRiOjrbnFxtUM7hRXGVlkMqOvpoEQg8TVQUJtjJtdU_mA2ZmKvot2j7AVuc67yqPlHONqKPgpYobE4Xb8WG-BKp8Zph-a4EFvZ1Ykz7CLoT8A1_3B_3P9o3kK6DrFvnhUSwh3yV45vx5wHCb6mPnnxQy20Lzif5rbVlxi_K8I"
+                                class="w-12 h-12 rounded-full object-cover" />
+                            <div>
+                                <p class="font-bold text-on-surface text-sm">Carlos Sánchez</p>
+                                <p class="text-[11px] text-on-surface-variant">3 sesiones</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-[11px] font-bold">Depresión</span>
+                    </div>
+
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.06)] border border-outline-variant hover:border-secondary-fixed transition-all cursor-pointer"
+                        onclick="alert('Ver ficha de Valentina Torres')">
+                        <div class="flex items-center gap-sm mb-sm">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDloroUScGxcSL6UENXfVcZpw1tBhJXuSwToQrs9vNb2sv6UJ-tavT7ufvQ2fqkIF4T9FzVKbJ20r0t8NJEiohJDHljgk5lDQRc9ve71crw2FfLwNrK_3PNoETewE1oOum_92zKsV86K6Ck_QpsKQnQciqEWTd0yU_VOmKAr8HA8pDfV4hW8_7pqColDMYZY6TKGIpG9TJ0XlGiP3bIdlyO6v8kBlFQEMZALbJbMiGl3OvHwXSQMgbNnXYNqf9CdxqUXNSqhc4IHlM"
+                                class="w-12 h-12 rounded-full object-cover" />
+                            <div>
+                                <p class="font-bold text-on-surface text-sm">Valentina Torres</p>
+                                <p class="text-[11px] text-on-surface-variant">5 sesiones</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-[11px] font-bold">Estrés
+                            laboral</span>
+                    </div>
+
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(71,91,117,0.06)] border border-outline-variant hover:border-secondary-fixed transition-all cursor-pointer"
+                        onclick="alert('Ver ficha de Rodrigo Muñoz')">
+                        <div class="flex items-center gap-sm mb-sm">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6eLwXjay-_nen6jsCn2cvIxChUUOxEqbyzI_oCe6kjAicer3TpFY7GK6cWBlZzAVZpcnj9wk1csna0JwpobK3lpfDUGVcvYw23f4TLtF2rvugO0ECS1DU6AsfOMlDMQyYLn7P5JRbo_6DUE7L29mWCMyZ2zBSkH1z69cDweEBR6cNA_Y7HV7GkFN0OZNx4Mz60lpwORMuKSOrH8aMHzuLQIXIlETsYg5hX3DAKigz4kQEKJ-XUGcH1hscwDY-Y8sS2NKPKFJA_8E"
+                                class="w-12 h-12 rounded-full object-cover" />
+                            <div>
+                                <p class="font-bold text-on-surface text-sm">Rodrigo Muñoz</p>
+                                <p class="text-[11px] text-on-surface-variant">1 sesión (nuevo)</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold">Nuevo</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div><!-- end px-md -->
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface-container-lowest/95 backdrop-blur-lg border-t border-outline-variant shadow-[0_-4px_12px_rgba(71,91,117,0.08)] rounded-t-xl">
+        <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-90 transition-transform"
+            href="vista_doctor.html">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">dashboard</span>
+            <span class="font-label-sm text-[10px]">Inicio</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity"
+            href="#agenda" onclick="scrollToSection('agenda')">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span class="font-label-sm text-[10px]">Agenda</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity"
+            href="#pacientes" onclick="scrollToSection('pacientes')">
+            <span class="material-symbols-outlined">group</span>
+            <span class="font-label-sm text-[10px]">Pacientes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity"
+            href="#ingresos" onclick="scrollToSection('ingresos')">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="font-label-sm text-[10px]">Ingresos</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity"
+            href="index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-sm text-[10px]">Inicio</span>
+        </a>
+    </nav>
+
+    
+
+<script>
+function iniciarSesionMeet(e) {
+  if(e) e.stopPropagation();
+  const link = 'meet.google.com/' + Math.random().toString(36).substr(2,3) + '-' + Math.random().toString(36).substr(2,4) + '-' + Math.random().toString(36).substr(2,3);
+  alert('\u{1F4F9} Iniciando sesi\u00f3n de video por Google Meet\n\n\u{1F517} Enlace: ' + link + '\n\nAbriendo sala de video...');
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function setStatus(status) {
+  const avail = document.getElementById('btn-available');
+  const busy = document.getElementById('btn-busy');
+  if (status === 'available') {
+    avail.className = 'flex items-center gap-xs px-3 py-2 rounded-lg text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed transition-all';
+    busy.className = 'flex items-center gap-xs px-3 py-2 rounded-lg text-xs font-bold bg-surface-container text-on-surface-variant transition-all';
+    alert('Estado cambiado a: ✅ Disponible');
+  } else {
+    busy.className = 'flex items-center gap-xs px-3 py-2 rounded-lg text-xs font-bold bg-error-container text-on-error-container transition-all';
+    avail.className = 'flex items-center gap-xs px-3 py-2 rounded-lg text-xs font-bold bg-surface-container text-on-surface-variant transition-all';
+    alert('Estado cambiado a: 🔴 Ocupado');
+  }
+}
+</script>
+</body>
+
+</html>

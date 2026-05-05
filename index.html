@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentalApp Chile — Salud Mental Online</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #2f445c;
+            --primary-light: #4c607a;
+            --secondary-container: #d5e6e0;
+            --on-secondary-container: #586863;
+            --surface: #f7f9fb;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--surface);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ——— Animated background ——— */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            animation: drift 12s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: #b3c8e6;
+            top: -200px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #d5e6e0;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -4s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: #9bd599;
+            top: 40%;
+            left: 40%;
+            animation-delay: -8s;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -20px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-20px, 30px) scale(0.97);
+            }
+        }
+
+        /* ——— Header ——— */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 2rem;
+            background: rgba(247, 249, 251, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(196, 198, 206, 0.4);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2f445c, #4c607a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon .material-symbols-outlined {
+            color: white;
+            font-size: 22px;
+        }
+
+        .logo-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo-tag {
+            font-size: 0.7rem;
+            color: var(--on-secondary-container);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .badge-demo {
+            padding: 0.35rem 0.85rem;
+            background: var(--secondary-container);
+            color: var(--on-secondary-container);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.03em;
+        }
+
+        /* ——— Hero ——— */
+        .hero {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--secondary-container);
+            color: var(--on-secondary-container);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #52625d;
+        }
+
+        .hero p {
+            max-width: 520px;
+            font-size: 1.05rem;
+            color: #44474d;
+            line-height: 1.65;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        /* ——— Role cards ——— */
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 720px;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 540px) {
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .role-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 2.25rem 1.75rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 1.5px solid transparent;
+        }
+
+        .role-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(47, 68, 92, 0.18);
+        }
+
+        .role-card:active {
+            transform: scale(0.97);
+        }
+
+        .role-card-patient {
+            background: linear-gradient(145deg, #2f445c 0%, #3d5670 100%);
+            box-shadow: 0 8px 32px rgba(47, 68, 92, 0.3);
+        }
+
+        .role-card-doctor {
+            background: var(--white);
+            box-shadow: 0 8px 32px rgba(47, 68, 92, 0.1);
+            border-color: #d5e6e0;
+        }
+
+        .role-card .card-shine {
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .role-card-patient .card-shine {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
+        }
+
+        .role-card-doctor .card-shine {
+            background: radial-gradient(circle, rgba(178, 218, 211, 0.3), transparent 70%);
+        }
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .role-card-patient .role-icon {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .role-card-doctor .role-icon {
+            background: var(--secondary-container);
+            color: var(--primary);
+        }
+
+        .role-icon .material-symbols-outlined {
+            font-size: 28px;
+        }
+
+        .role-card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .role-card-patient h2 {
+            color: white;
+        }
+
+        .role-card-doctor h2 {
+            color: var(--primary);
+        }
+
+        .role-card p {
+            font-size: 0.875rem;
+            line-height: 1.55;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .role-card-patient p {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .role-card-doctor p {
+            color: #44474d;
+        }
+
+        .role-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            margin-top: auto;
+            transition: all 0.2s;
+        }
+
+        .role-card-patient .role-cta {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .role-card-patient:hover .role-cta {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .role-card-doctor .role-cta {
+            background: var(--primary);
+            color: white;
+        }
+
+        .role-card-doctor:hover .role-cta {
+            background: #3d5670;
+        }
+
+        .role-cta .material-symbols-outlined {
+            font-size: 18px;
+        }
+
+        /* ——— Trust row ——— */
+        .trust-row {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: #74777e;
+            font-weight: 500;
+        }
+
+        .trust-item .material-symbols-outlined {
+            font-size: 16px;
+            color: #52625d;
+        }
+
+        /* ——— Footer ——— */
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.75rem;
+            color: #74777e;
+            border-top: 1px solid rgba(196, 198, 206, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <span class="material-symbols-outlined">psychology</span>
+            </div>
+            <div>
+                <div class="logo-name">MentalApp Chile</div>
+                <div class="logo-tag">Salud Mental Online</div>
+            </div>
+        </div>
+        <span class="badge-demo">MVP Demo</span>
+    </header>
+
+    <main class="hero">
+        <span class="hero-label">✦ Plataforma de Salud Mental</span>
+        <h1>Tu bienestar, <span>online</span><br>y siempre disponible.</h1>
+        <p>Conecta con psicólogos certificados en Chile. Atención inmediata, agenda flexible, y pagos seguros — todo
+            desde tu dispositivo.</p>
+
+        <div class="role-grid">
+            <!-- Paciente -->
+            <a class="role-card role-card-patient" href="busqueda_psicologos.html">
+                <div class="card-shine"></div>
+                <div class="role-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">person</span>
+                </div>
+                <div>
+                    <h2>Soy Paciente</h2>
+                    <p>Busca psicólogos, agenda sesiones y recibe apoyo profesional.</p>
+                </div>
+                <div class="role-cta">
+                    Explorar psicólogos
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Psicólogo -->
+            <a class="role-card role-card-doctor" href="vista_doctor.html">
+                <div class="card-shine"></div>
+                <div class="role-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">stethoscope</span>
+                </div>
+                <div>
+                    <h2>Soy Psicólogo</h2>
+                    <p>Gestiona tu agenda, tus pacientes y tus ingresos desde un panel profesional.</p>
+                </div>
+                <div class="role-cta">
+                    Ir al dashboard
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="trust-row">
+            <div class="trust-item">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">verified_user</span>
+                Psicólogos certificados
+            </div>
+            <div class="trust-item">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">lock</span>
+                Pago seguro
+            </div>
+            <div class="trust-item">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">schedule</span>
+                Atención 24/7
+            </div>
+            <div class="trust-item">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">favorite</span>
+                +5.000 sesiones
+            </div>
+        </div>
+    </main>
+
+    <footer>© 2024 MentalApp Chile · Plataforma de Salud Mental Online</footer>
+
+</body>
+
+</html>
